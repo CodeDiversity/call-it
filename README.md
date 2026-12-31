@@ -39,3 +39,7 @@ After the first visit, the built app also reloads with no connection. The servic
 - **Add an action:** add a case to `src/state/reducer.ts`.
 - **Change the saved data's shape:** raise `VERSION` in `src/data/storage.ts`. Older saves are discarded unless you write a migration.
 - **Colors:** gold and red mean a result, and chalk blue means something you can act on.
+
+## License
+
+[MIT](LICENSE)
