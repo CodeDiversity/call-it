@@ -1,0 +1,45 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.small {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.small .slot {
+  display: flex;
+  transform: translateY(-2px);
+}
+
+/* Misses sit lower, so the shape of a record reads without relying on color. */
+.small .slot[data-result='miss'] {
+  transform: translateY(2px);
+}
+
+.large {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 5px;
+  padding-bottom: 8px;
+}
+
+.large .slot a {
+  display: flex;
+  border-radius: 50%;
+}
+
+.large .slot[data-result='miss'] {
+  transform: translateY(8px);
+}
+
+.large .slot a:hover {
+  outline: 2px solid var(--chalk);
+  outline-offset: 2px;
+}

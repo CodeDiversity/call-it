@@ -1,0 +1,137 @@
+.layout {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--feed)) var(--aside);
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 1.25rem 1.5rem 1.25rem 0.75rem;
+}
+
+.wordmark {
+  display: inline-block;
+  padding: 0 0.75rem;
+  font-size: 1.75rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* A dotless i, dotted with the called ball. */
+.i {
+  position: relative;
+}
+
+.i::before {
+  position: absolute;
+  top: 0.06em;
+  left: 50%;
+  width: 0.25em;
+  height: 0.25em;
+  border-radius: 50%;
+  background: var(--hit);
+  content: '';
+  translate: -50%;
+}
+
+.nav {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 10px;
+  color: var(--ivory-dim);
+  font-weight: 600;
+}
+
+.nav a:hover {
+  color: var(--ivory);
+}
+
+.nav a[aria-current='page'] {
+  background: var(--felt);
+  color: var(--ivory);
+}
+
+.due {
+  margin-left: auto;
+  color: var(--chalk);
+  font-size: var(--text-xs);
+}
+
+.main {
+  min-width: 0;
+  border-right: 1px solid var(--seam);
+  border-left: 1px solid var(--seam);
+}
+
+.saveFailed {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--seam);
+  color: var(--miss);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 1120px) {
+  .layout {
+    grid-template-columns: var(--rail) minmax(0, var(--feed));
+  }
+
+  .layout > aside {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+
+  .rail {
+    position: static;
+    padding: 0.625rem 0.5rem;
+    border-bottom: 1px solid var(--seam);
+  }
+
+  .wordmark {
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    position: fixed;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0.375rem 0.75rem calc(0.375rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--seam);
+    background: var(--baize);
+  }
+
+  .nav a {
+    justify-content: center;
+  }
+
+  .due {
+    margin-left: 0;
+  }
+
+  .main {
+    border: 0;
+  }
+}

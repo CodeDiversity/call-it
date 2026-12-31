@@ -1,0 +1,165 @@
+.composer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--seam);
+}
+
+.modes {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.modes button {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.modes button:hover {
+  color: var(--ivory);
+}
+
+.modes button[aria-pressed='true'] {
+  border-color: var(--chalk);
+  color: var(--ivory);
+}
+
+.field {
+  position: relative;
+}
+
+.field + .field {
+  margin-top: 0.25rem;
+}
+
+.grow {
+  display: grid;
+}
+
+.grow::after {
+  visibility: hidden;
+  content: attr(data-value) ' ';
+}
+
+.grow::after,
+.grow textarea {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+  resize: none;
+  white-space: pre-wrap;
+}
+
+.grow textarea:focus {
+  outline: none;
+}
+
+.grow textarea::placeholder {
+  color: var(--ivory-dim);
+  opacity: 1;
+}
+
+/* The caret is easy to lose on a borderless field, so focus gets an underline. */
+.field:focus-within {
+  box-shadow: 0 1px var(--chalk-deep);
+}
+
+.field[data-large] {
+  font-size: var(--text-lg);
+  font-stretch: var(--wide);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.left {
+  display: block;
+  color: var(--ivory-dim);
+  font-size: var(--text-xs);
+  font-stretch: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.left[data-over] {
+  color: var(--miss);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.topics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border: 1px solid var(--seam);
+  border-radius: 999px;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.topics button:hover {
+  border-color: var(--chalk-deep);
+  color: var(--ivory);
+}
+
+.topics button[aria-pressed='true'] {
+  border-color: var(--chalk);
+  color: var(--chalk);
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.date input {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--seam);
+  border-radius: 8px;
+  background: none;
+  color: var(--ivory);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.875rem;
+}
+
+.error {
+  color: var(--miss);
+  font-size: var(--text-sm);
+}

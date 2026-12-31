@@ -1,0 +1,41 @@
+/*
+ * A pool table at night: baize, cue chalk, and balls dropping into pockets.
+ * Gold and red are reserved for results. Chalk is reserved for things you can act on.
+ */
+:root {
+  --baize: #0d231d;
+  --felt: #15352c;
+  --felt-raised: #1d463a;
+  --seam: #234a3f;
+  --pocket: #071511;
+
+  --ivory: #f3eee1;
+  --ivory-dim: #a5bcb1;
+
+  --chalk: #84c7ea;
+  --chalk-deep: #2c6480;
+  --on-chalk: #06202d;
+
+  --hit: #f2be3e;
+  --miss: #f57d68;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.75rem;
+  --text-figure: 4rem;
+
+  /* Calls are set in Archivo's expanded width; everything else is normal width. */
+  --wide: 118%;
+
+  --rail: 208px;
+  --feed: 600px;
+  --aside: 296px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-lg: 1.1875rem;
+  }
+}

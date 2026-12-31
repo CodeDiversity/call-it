@@ -1,0 +1,24 @@
+.ball {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ball);
+}
+
+.ball[data-striped] {
+  background: linear-gradient(var(--ivory) 19%, var(--ball) 19% 81%, var(--ivory) 81%);
+}
+
+.spot {
+  display: grid;
+  place-items: center;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: #13261f;
+  font-weight: 750;
+  line-height: 1;
+}

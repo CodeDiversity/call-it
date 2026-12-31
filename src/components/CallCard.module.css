@@ -1,0 +1,174 @@
+.card {
+  margin-top: 0.75rem;
+  padding: 1.125rem 1.125rem 1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--felt);
+}
+
+[data-highlighted] .card {
+  background: var(--felt-raised);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.claim {
+  font-size: var(--text-lg);
+  font-stretch: var(--wide);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.mark {
+  display: flex;
+}
+
+.card[data-result='hit'] .mark {
+  animation: sink 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes sink {
+  from {
+    transform: translateY(-26px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.reasoning {
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.625rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.card[data-result='hit'] .status {
+  color: var(--hit);
+  font-weight: 600;
+}
+
+.card[data-result='miss'] .status {
+  color: var(--miss);
+  font-weight: 600;
+}
+
+.sides {
+  margin-top: 0.875rem;
+}
+
+.split {
+  overflow: hidden;
+  height: 4px;
+  border-radius: 2px;
+  background: #3f6a5c;
+}
+
+.split span {
+  display: block;
+  height: 100%;
+  border-right: 2px solid var(--felt);
+  background: var(--chalk);
+  transition: width 0.25s ease-out;
+}
+
+.card:not([data-result='open']) .split span {
+  background: var(--chalk-deep);
+}
+
+.sideRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+}
+
+.side {
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+button.side {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--chalk-deep);
+  border-radius: 999px;
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+button.side .count {
+  margin-left: 0.125rem;
+  color: var(--ivory-dim);
+  font-weight: 400;
+}
+
+button.side:hover {
+  border-color: var(--chalk);
+}
+
+button.side[aria-pressed='true'],
+button.side[aria-pressed='true'] .count {
+  border-color: var(--chalk);
+  background: var(--chalk);
+  color: var(--on-chalk);
+}
+
+.yours {
+  margin-left: 0.5rem;
+  color: var(--ivory);
+}
+
+.noSides {
+  margin-top: 0.5rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.card > button {
+  margin-top: 0.875rem;
+}
+
+.settle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.settle legend {
+  margin-bottom: 0.625rem;
+  font-size: var(--text-sm);
+}
+
+.cancel {
+  padding: 0.4375rem 0.75rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+}
+
+.cancel:hover {
+  color: var(--ivory);
+}

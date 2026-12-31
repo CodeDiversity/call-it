@@ -1,0 +1,38 @@
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 0.625rem;
+  border-bottom: 1px solid var(--seam);
+  scrollbar-width: none;
+}
+
+.tabs button {
+  position: relative;
+  padding: 0.8125rem 0.625rem;
+  color: var(--ivory-dim);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabs button:hover {
+  color: var(--ivory);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button[aria-pressed='true'] {
+  color: var(--ivory);
+}
+
+.tabs button[aria-pressed='true']::after {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0;
+  left: 0.625rem;
+  height: 2px;
+  background: var(--chalk);
+  content: '';
+}
